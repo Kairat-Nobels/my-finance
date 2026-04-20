@@ -1,0 +1,204 @@
+.page {
+    padding: 24px 0 40px;
+    background:
+        radial-gradient(circle at top left, rgba(37, 99, 235, 0.08), transparent 24%),
+        linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+}
+
+.hero {
+    text-align: center;
+    max-width: 860px;
+    margin: 10px auto 0;
+    padding: 30px 16px 10px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(37, 99, 235, 0.08);
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    line-height: 1.08;
+    font-weight: 900;
+    color: #0f172a;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #64748b;
+    max-width: 720px;
+    margin: 0 auto 26px;
+}
+
+.searchBox {
+    /* max-width: 560px; */
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #dbe3f0;
+    border-radius: 18px;
+    padding: 10px;
+    width: 70%;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.05);
+}
+
+.searchBox input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: 12px 14px;
+    font-size: 16px;
+    color: #0f172a;
+}
+
+.searchBox input::placeholder {
+    color: #94a3b8;
+}
+
+.infoRow {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin: 34px 0 10px;
+}
+
+.infoCard {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 24px;
+    padding: 26px 24px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+}
+
+.infoCard h3 {
+    font-size: 34px;
+    font-weight: 900;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.infoCard p {
+    font-size: 15px;
+    color: #64748b;
+    margin: 0;
+}
+
+.doctors {
+    display: flex;
+    justify-content: flex-start;
+    gap: 30px 20px;
+    width: 100%;
+    margin: 34px auto 0;
+    flex-wrap: wrap;
+    padding: 0 0 20px;
+}
+
+.empty {
+    width: 100%;
+    text-align: center;
+    color: #64748b;
+    font-size: 18px;
+    margin-top: 20px;
+    padding: 30px 0;
+}
+
+@media (max-width: 1200px) {
+    .doctors {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .infoRow {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 470px) {
+    .page {
+        padding-top: 10px;
+    }
+
+    .hero {
+        padding-top: 18px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+        line-height: 1.15;
+    }
+
+    .hero p {
+        font-size: 15px;
+        line-height: 1.65;
+    }
+
+    .doctors {
+        margin-top: 26px;
+    }
+
+    .infoCard {
+        padding: 22px 18px;
+        border-radius: 20px;
+    }
+
+    .infoCard h3 {
+        font-size: 28px;
+    }
+}
+
+.searchRow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.addBtn {
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 14px 22px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 14px 30px rgba(37, 99, 235, 0.18);
+}
+
+.addBtn:hover {
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .searchRow {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .addBtn {
+        width: 100%;
+    }
+}

@@ -1,0 +1,250 @@
+.footer {
+    margin-top: 90px;
+    padding: 56px 0 24px;
+    background: linear-gradient(180deg, #f8fbff 0%, #eef5ff 100%);
+    border-top: 1px solid #e2e8f0;
+}
+
+.footerTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid #dbe3f0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+}
+
+.logoImg {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #2563eb, #38bdf8);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 22px;
+    box-shadow: 0 12px 24px rgba(37, 99, 235, 0.18);
+}
+
+.logoText {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.logoText h1 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+    line-height: 1;
+}
+
+.logoText p {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0;
+}
+
+.socials {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.socials a {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid #dbe3f0;
+    color: #2563eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: 0.3s;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+}
+
+.socials a:hover {
+    transform: translateY(-3px);
+    border-color: #2563eb;
+    background: #eff6ff;
+}
+
+.footerContent {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr 1fr;
+    gap: 28px;
+    padding: 34px 0;
+}
+
+.infoBlock,
+.actionBlock {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 24px;
+    padding: 26px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.04);
+}
+
+.infoBlock h3,
+.actionBlock h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 18px;
+}
+
+.contactItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    color: #475569;
+}
+
+.contactItem svg {
+    color: #2563eb;
+    min-width: 16px;
+    font-size: 16px;
+}
+
+.contactItem p,
+.contactItem a,
+.contactText,
+.actionBlock p {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.7;
+    text-decoration: none;
+    margin: 0;
+}
+
+.contactItem a:hover,
+.navList a:hover {
+    color: #2563eb;
+}
+
+.contactText {
+    margin-top: 10px;
+}
+
+.navList {
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.navList li {
+    list-style: none;
+}
+
+.navList a {
+    color: #475569;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.actionBadge {
+    display: inline-flex;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.linkBtn {
+    margin-top: 20px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    padding: 15px 24px;
+    transition: 0.3s;
+    cursor: pointer;
+    box-shadow: 0 14px 30px rgba(37, 99, 235, 0.18);
+}
+
+.linkBtn:hover {
+    transform: translateY(-2px);
+}
+
+.bottom {
+    padding-top: 18px;
+    border-top: 1px solid #dbe3f0;
+    text-align: center;
+}
+
+.bottom p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+@media (max-width: 992px) {
+    .footerContent {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .footerTop {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .logoText h1 {
+        font-size: 22px;
+    }
+
+    .socials {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 576px) {
+    .footer {
+        padding: 42px 0 20px;
+    }
+
+    .infoBlock,
+    .actionBlock {
+        padding: 22px 18px;
+        border-radius: 20px;
+    }
+
+    .infoBlock h3,
+    .actionBlock h3 {
+        font-size: 20px;
+    }
+
+    .linkBtn {
+        width: 100%;
+    }
+
+    .logoText p {
+        font-size: 12px;
+    }
+}
