@@ -1,147 +1,155 @@
-import styles from './homePage.module.css'
-import { useSelector } from 'react-redux'
-import Footer from '../../components/Footer/Footer'
-import { useEffect, useMemo, useState } from 'react'
-import ReviewModal from '../../components/ReviewModal/ReviewModal'
 import { Link } from 'react-router-dom'
+import { useEffect } from 'react'
+import styles from './homePage.module.css'
 
 function HomePage() {
-  const { reviews } = useSelector((state) => state.reviewsReducer)
-  const { doctors } = useSelector((state) => state.doctorsReducer)
-  const { services } = useSelector((state) => state.servicesReducer)
-
-  const [reviewModal, setReviewModal] = useState(false)
-  const [search, setSearch] = useState('')
-
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
 
-  const companies = Array.isArray(doctors) ? doctors : []
-  const categories = Array.isArray(services) ? services : []
-
-  const filteredCompanies = useMemo(() => {
-    return companies
-      .filter((item) =>
-        item.name?.toLowerCase().includes(search.toLowerCase())
-      )
-      .slice(0, 6)
-  }, [companies, search])
-
-  const stats = [
+  const features = [
     {
-      value: companies.length > 0 ? `${companies.length}+` : '50+',
-      label: 'Компаний на платформе',
+      id: 1,
+      title: 'Учет доходов и расходов',
+      text: 'Добавляйте все финансовые операции и контролируйте, куда уходят ваши деньги.',
+      icon: '💸',
     },
     {
-      value: reviews.length > 0 ? `${reviews.length}+` : '120+',
-      label: 'Отзывов от пользователей',
+      id: 2,
+      title: 'Категории и порядок',
+      text: 'Разделяйте траты по категориям: еда, транспорт, аренда, развлечения и другое.',
+      icon: '📂',
     },
     {
-      value: '4.8',
-      label: 'Средний пользовательский рейтинг',
-    },
-    {
-      value: '24/7',
-      label: 'Доступ к платформе онлайн',
-    },
-  ]
-
-  const advantages = [
-    {
-      title: 'Честные отзывы',
-      text: 'Пользователи делятся реальным опытом взаимодействия с компаниями и сервисами в Бишкеке.',
-      icon: '⭐',
-    },
-    {
-      title: 'Удобный поиск',
-      text: 'Легко находите нужную компанию по названию, категории и рейтингу.',
-      icon: '🔎',
-    },
-    {
-      title: 'Актуальные рейтинги',
-      text: 'Оценки формируются на основе отзывов и помогают быстрее сравнивать бизнесы.',
+      id: 3,
+      title: 'Бюджеты на месяц',
+      text: 'Устанавливайте лимиты и отслеживайте, не выходите ли вы за рамки плана.',
       icon: '📊',
     },
     {
-      title: 'Локальный сервис',
-      text: 'Платформа ориентирована на компании Бишкека и удобна для местных пользователей.',
-      icon: '📍',
+      id: 4,
+      title: 'Финансовые цели',
+      text: 'Копите на важные покупки и следите за прогрессом по каждой цели.',
+      icon: '🎯',
     },
   ]
 
+  const stats = [
+    { id: 1, value: '24/7', label: 'Доступ к данным в любое время' },
+    { id: 2, value: '100%', label: 'Личный контроль над финансами' },
+    { id: 3, value: '5+', label: 'Основных разделов для управления' },
+    { id: 4, value: '1', label: 'Простое приложение вместо хаоса в заметках' },
+  ]
+
+  const sections = [
+    {
+      id: 1,
+      title: 'Дашборд',
+      text: 'Смотрите общий баланс, доходы, расходы и краткую аналитику в одном месте.',
+    },
+    {
+      id: 2,
+      title: 'Транзакции',
+      text: 'Добавляйте новые операции, редактируйте старые записи и используйте фильтрацию.',
+    },
+    {
+      id: 3,
+      title: 'Категории',
+      text: 'Создавайте удобную структуру для учета, чтобы анализ расходов был понятнее.',
+    },
+    {
+      id: 4,
+      title: 'Бюджеты',
+      text: 'Планируйте траты на месяц и контролируйте превышение лимитов.',
+    },
+    {
+      id: 5,
+      title: 'Цели',
+      text: 'Формируйте накопления и отслеживайте движение к нужной сумме.',
+    },
+    {
+      id: 6,
+      title: 'Профиль',
+      text: 'Управляйте своими данными и настройками учетной записи.',
+    },
+  ]
+
+  const benefits = [
+    'Понятный интерфейс без лишней перегрузки',
+    'Удобное разделение доходов и расходов',
+    'Быстрый доступ к основной аналитике',
+    'Подходит для ежедневного личного учета',
+  ]
+
   return (
-    <>
+    <div className={styles.homePage}>
       <section className={styles.heroSection}>
-        <div className="container">
-          <div className={styles.heroWrapper}>
-            <div className={styles.heroText}>
-              <span className={styles.heroBadge}>Baalo.kg</span>
+        <div className={styles.heroContent}>
+          <div className={styles.heroLeft}>
+            <span className={styles.badge}>MyFinance</span>
 
-              <h1>
-                Рейтинги и отзывы
-                <br />
-                о компаниях Бишкека
-              </h1>
+            <h1>
+              Контролируйте
+              <br />
+              личные финансы
+              <br />
+              в одном месте
+            </h1>
 
-              <p>
-                Находите проверенные компании, изучайте отзывы,
-                сравнивайте рейтинги и выбирайте лучшие сервисы
-                для себя.
-              </p>
+            <p>
+              MyFinance — это удобное веб-приложение для учета доходов, расходов,
+              бюджета и финансовых целей. Вместо заметок, таблиц и хаоса — один
+              понятный инструмент.
+            </p>
 
-              <div className={styles.searchBox}>
-                <input
-                  type="text"
-                  placeholder="Поиск компании..."
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                />
-                <Link to="/companies" className={styles.searchBtn}>
-                  Найти
-                </Link>
-              </div>
+            <div className={styles.heroButtons}>
+              <Link to="/dashboard" className={styles.primaryBtn}>
+                Перейти в дашборд
+              </Link>
 
-              <div className={styles.heroButtons}>
-                <Link to="/companies" className={styles.primaryBtn}>
-                  Смотреть компании
-                </Link>
-                <button
-                  className={styles.secondaryBtn}
-                  onClick={() => setReviewModal(true)}
-                >
-                  Оставить отзыв
-                </button>
-              </div>
+              <Link to="/transactions" className={styles.secondaryBtn}>
+                Смотреть транзакции
+              </Link>
             </div>
+          </div>
 
-            <div className={styles.heroCard}>
-              <div className={styles.heroCardTop}>
-                <span className={styles.cardMini}>Популярно сейчас</span>
-                <h3>Лучшие компании города</h3>
+          <div className={styles.heroRight}>
+            <div className={styles.previewCard}>
+              <div className={styles.previewTop}>
+                <span>Общий баланс</span>
+                <strong>34,280 сом</strong>
               </div>
 
-              <div className={styles.ratingPreview}>
-                <div>
-                  <p className={styles.bigRate}>4.8</p>
-                  <span>средняя оценка</span>
+              <div className={styles.previewGrid}>
+                <div className={styles.previewItem}>
+                  <p>Доходы</p>
+                  <b className={styles.income}>12,650 сом</b>
                 </div>
 
-                <div className={styles.stars}>★★★★★</div>
+                <div className={styles.previewItem}>
+                  <p>Расходы</p>
+                  <b className={styles.expense}>-$1,180 сом</b>
+                </div>
+
+                <div className={styles.previewItem}>
+                  <p>Бюджет на месяц</p>
+                  <b>25,500 сом</b>
+                </div>
+
+                <div className={styles.previewItem}>
+                  <p>Накопления</p>
+                  <b>45,000 сом</b>
+                </div>
               </div>
 
-              <div className={styles.miniList}>
-                <div className={styles.miniItem}>
-                  <span>Кафе и рестораны</span>
-                  <b>120+ отзывов</b>
+              <div className={styles.progressBox}>
+                <div className={styles.progressTop}>
+                  <span>Цель: новый ноутбук</span>
+                  <span>45%</span>
                 </div>
-                <div className={styles.miniItem}>
-                  <span>Салоны красоты</span>
-                  <b>95+ отзывов</b>
-                </div>
-                <div className={styles.miniItem}>
-                  <span>СТО и автоуслуги</span>
-                  <b>80+ отзывов</b>
+
+                <div className={styles.progressBar}>
+                  <div className={styles.progressFill}></div>
                 </div>
               </div>
             </div>
@@ -150,219 +158,86 @@ function HomePage() {
       </section>
 
       <section className={styles.statsSection}>
-        <div className="container">
-          <div className={styles.statsGrid}>
-            {stats.map((item, index) => (
-              <div key={index} className={styles.statCard}>
-                <h3>{item.value}</h3>
-                <p>{item.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.categoriesSection}>
-        <div className="container">
-          <div className={styles.sectionHead}>
-            <div>
-              <span className={styles.sectionBadge}>Категории</span>
-              <h2>Популярные направления</h2>
+        <div className={styles.statsGrid}>
+          {stats.map((item) => (
+            <div key={item.id} className={styles.statCard}>
+              <h3>{item.value}</h3>
+              <p>{item.label}</p>
             </div>
-
-            <Link to="/companies" className={styles.sectionLink}>
-              Все компании
-            </Link>
-          </div>
-
-          <div className={styles.categoriesGrid}>
-            {(categories.length > 0
-              ? categories.slice(0, 6)
-              : [
-                { id: 1, name: 'Кафе и рестораны' },
-                { id: 2, name: 'Салоны красоты' },
-                { id: 3, name: 'СТО и автоуслуги' },
-                { id: 4, name: 'Магазины' },
-                { id: 5, name: 'Медицинские услуги' },
-                { id: 6, name: 'Образование' },
-              ]
-            ).map((item) => (
-              <div key={item.id} className={styles.categoryCard}>
-                <div className={styles.categoryIcon}>🏢</div>
-                <h3>{item.name}</h3>
-                <p>Отзывы, оценки и информация о компаниях в этой категории</p>
-              </div>
-            ))}
-          </div>
+          ))}
         </div>
       </section>
 
-      <section className={styles.advantagesSection}>
-        <div className="container">
-          <div className={styles.sectionHeadCenter}>
-            <span className={styles.sectionBadge}>Преимущества</span>
-            <h2>Почему удобно пользоваться Baalo.kg</h2>
-          </div>
-
-          <div className={styles.advantagesGrid}>
-            {advantages.map((item, index) => (
-              <div key={index} className={styles.advCard}>
-                <div className={styles.advIcon}>{item.icon}</div>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
-            ))}
-          </div>
+      <section className={styles.featuresSection}>
+        <div className={styles.sectionTop}>
+          <span className={styles.badge}>Возможности</span>
+          <h2>Что умеет MyFinance</h2>
+          <p>
+            Приложение помогает не просто записывать траты, а видеть полную картину
+            ваших личных финансов.
+          </p>
         </div>
-      </section>
 
-      <section className={styles.companiesSection}>
-        <div className="container">
-          <div className={styles.sectionHead}>
-            <div>
-              <span className={styles.sectionBadge}>Компании</span>
-              <h2>Недавно добавленные компании</h2>
+        <div className={styles.featuresGrid}>
+          {features.map((item) => (
+            <div key={item.id} className={styles.featureCard}>
+              <div className={styles.featureIcon}>{item.icon}</div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
             </div>
-
-            <Link to="/companies" className={styles.sectionLink}>
-              Перейти в каталог
-            </Link>
-          </div>
-
-          <div className={styles.companyGrid}>
-            {(filteredCompanies.length > 0
-              ? filteredCompanies
-              : [
-                {
-                  id: 1,
-                  name: 'Navat',
-                  specialty: 'Кафе и рестораны',
-                  experience: 'Рейтинг 4.9',
-                  image:
-                    'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80',
-                },
-                {
-                  id: 2,
-                  name: 'Beauty Lab',
-                  specialty: 'Салоны красоты',
-                  experience: 'Рейтинг 4.7',
-                  image:
-                    'https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=900&q=80',
-                },
-                {
-                  id: 3,
-                  name: 'Auto Expert',
-                  specialty: 'СТО и автоуслуги',
-                  experience: 'Рейтинг 4.6',
-                  image:
-                    'https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=900&q=80',
-                },
-              ]
-            ).map((item) => (
-              <div key={item.id} className={styles.companyCard}>
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  className={styles.companyImage}
-                />
-
-                <div className={styles.companyBody}>
-                  <span className={styles.companyCategory}>
-                    {item.specialty || 'Категория компании'}
-                  </span>
-
-                  <h3>{item.name}</h3>
-
-                  <p>{item.experience || 'Рейтинг и краткая информация'}</p>
-
-                  <Link
-                    to={`/companies/${item.id}`}
-                    className={styles.cardLink}
-                  >
-                    Подробнее
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
+          ))}
         </div>
       </section>
 
-      <section className={styles.reviewsSection}>
-        <div className="container">
-          <div className={styles.sectionHead}>
-            <div>
-              <span className={styles.sectionBadge}>Отзывы</span>
-              <h2>Что пишут пользователи</h2>
-            </div>
-          </div>
+      <section className={styles.workflowSection}>
+        <div className={styles.workflowLeft}>
+          <span className={styles.badge}>Структура</span>
+          <h2>Основные разделы приложения</h2>
+          <p>
+            Вся работа с финансами разделена по понятным страницам, чтобы пользователь
+            быстро находил нужную информацию и управлял своими данными без лишних шагов.
+          </p>
 
-          <div className={styles.reviewsGrid}>
-            {(reviews.length > 0
-              ? reviews.slice(0, 3)
-              : [
-                {
-                  id: 1,
-                  name: 'Айжан',
-                  text: 'Очень удобно искать компании и читать реальные отзывы перед выбором.',
-                },
-                {
-                  id: 2,
-                  name: 'Нурсултан',
-                  text: 'Понравился простой интерфейс и возможность быстро сравнить рейтинг нескольких мест.',
-                },
-                {
-                  id: 3,
-                  name: 'Элина',
-                  text: 'Хорошая идея для Бишкека. Особенно полезно для кафе, салонов и сервисов.',
-                },
-              ]
-            ).map((item) => (
-              <div key={item.id} className={styles.reviewCard}>
-                <div className={styles.reviewTop}>
-                  <div className={styles.reviewAvatar}>
-                    {(item.name || item.userName || 'U').charAt(0)}
-                  </div>
-
-                  <div>
-                    <h4>{item.name || item.userName || 'Пользователь'}</h4>
-                    <span>★★★★★</span>
-                  </div>
-                </div>
-
-                <p>{item.text || item.comment}</p>
-              </div>
+          <ul className={styles.benefitsList}>
+            {benefits.map((item, index) => (
+              <li key={index}>{item}</li>
             ))}
-          </div>
+          </ul>
+        </div>
+
+        <div className={styles.workflowRight}>
+          {sections.map((item) => (
+            <div key={item.id} className={styles.sectionCard}>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          ))}
         </div>
       </section>
 
       <section className={styles.ctaSection}>
-        <div className="container">
-          <div className={styles.ctaBox}>
-            <div>
-              <span className={styles.sectionBadge}>Baalo.kg</span>
-              <h2>Помогайте другим выбирать лучше</h2>
-              <p>
-                Делитесь опытом, оценивайте компании и делайте
-                городской сервис прозрачнее и удобнее.
-              </p>
-            </div>
+        <div className={styles.ctaBox}>
+          <div>
+            <span className={styles.badge}>MyFinance</span>
+            <h2>Начните вести учет финансов удобнее</h2>
+            <p>
+              Добавляйте операции, контролируйте бюджет, отслеживайте цели и
+              формируйте более понятное отношение к своим деньгам.
+            </p>
+          </div>
 
-            <button
-              className={styles.primaryBtn}
-              onClick={() => setReviewModal(true)}
-            >
-              Оставить отзыв
-            </button>
+          <div className={styles.ctaButtons}>
+            <Link to="/register" className={styles.primaryBtn}>
+              Создать аккаунт
+            </Link>
+
+            <Link to="/login" className={styles.secondaryBtn}>
+              Войти
+            </Link>
           </div>
         </div>
       </section>
-
-      {reviewModal && <ReviewModal setModal={setReviewModal} />}
-
-      <Footer />
-    </>
+    </div>
   )
 }
 

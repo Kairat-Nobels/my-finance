@@ -1,27 +1,31 @@
-import { useDispatch } from 'react-redux'
-import styles from './layout.module.css'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
-import { getRecords } from '../../redux/slices/recordSlice'
-import CameModal from '../../components/CameModal/CameModal'
-import { getService } from '../../redux/slices/servicesSlice'
-import { getReviews } from '../../redux/slices/reviewsSlice'
-import { getNews } from '../../redux/slices/newsSlice'
-import { getDoctors } from '../../redux/slices/doctorsSlice'
+import { useDispatch, useSelector } from 'react-redux'
+import styles from './layout.module.css'
+import { checkAuth, logoutUser } from '../../redux/slices/authSlice'
+import { getCategories } from '../../redux/slices/categoriesSlice'
+import { getTransactions } from '../../redux/slices/transactionsSlice'
+import { getBudgets } from '../../redux/slices/budgetsSlice'
+import { getGoals } from '../../redux/slices/goalsSlice'
 
 function Layout() {
-    const [modal, setModal] = useState(false)
     const [burger, setBurger] = useState(false)
 
     const dispatch = useDispatch()
     const navigate = useNavigate()
 
+    const { isAuth, user } = useSelector((state) => state.authReducer)
+
     useEffect(() => {
-        dispatch(getRecords())
-        dispatch(getService())
-        dispatch(getDoctors())
-        dispatch(getReviews())
-        dispatch(getNews())
+        const token = localStorage.getItem('token')
+
+        if (token) {
+            dispatch(checkAuth())
+        }
+        dispatch(getCategories())
+        dispatch(getTransactions())
+        dispatch(getBudgets())
+        dispatch(getGoals())
     }, [dispatch])
 
     useEffect(() => {
@@ -32,157 +36,248 @@ function Layout() {
         }
     }, [burger])
 
-    const handleAdminClick = () => {
-        if (localStorage.getItem('admin') === 'true') {
-            navigate('/admin')
-        } else {
-            setModal(true)
-        }
+    const closeMenu = () => setBurger(false)
+
+    const handleLogout = async () => {
+        await dispatch(logoutUser())
+        closeMenu()
+        navigate('/login')
     }
 
     return (
-        <>
-            <div className="container">
-                <nav className={styles.navbar}>
-                    <div className={styles.left}>
-                        <NavLink className={styles.logo} to="/" onClick={() => setBurger(false)}>
-                            <div className={styles.logoImg}>
-                                <span>B</span>
-                            </div>
+        <div className={styles.layout}>
+            <header className={styles.header}>
+                <div className={`${styles.container} ${styles.headerInner}`}>
+                    <NavLink to="/" className={styles.logo} onClick={closeMenu}>
+                        <div className={styles.logoIcon}>M</div>
+                        <div className={styles.logoText}>
+                            <h1>MyFinance</h1>
+                            <p>Учет личных финансов</p>
+                        </div>
+                    </NavLink>
 
-                            <div className={styles.logoText}>
-                                <h1>Baalo.kg</h1>
-                                <p>Отзывы и рейтинг компаний Бишкека</p>
-                            </div>
+                    <nav className={styles.desktopNav}>
+                        <NavLink
+                            to="/"
+                            className={({ isActive }) => (isActive ? styles.active : '')}
+                        >
+                            Главная
                         </NavLink>
+
+                        {isAuth && (
+                            <>
+                                <NavLink
+                                    to="/dashboard"
+                                    className={({ isActive }) => (isActive ? styles.active : '')}
+                                >
+                                    Дашборд
+                                </NavLink>
+                                <NavLink
+                                    to="/transactions"
+                                    className={({ isActive }) => (isActive ? styles.active : '')}
+                                >
+                                    Транзакции
+                                </NavLink>
+                                <NavLink
+                                    to="/categories"
+                                    className={({ isActive }) => (isActive ? styles.active : '')}
+                                >
+                                    Категории
+                                </NavLink>
+                                <NavLink
+                                    to="/budgets"
+                                    className={({ isActive }) => (isActive ? styles.active : '')}
+                                >
+                                    Бюджеты
+                                </NavLink>
+                                <NavLink
+                                    to="/goals"
+                                    className={({ isActive }) => (isActive ? styles.active : '')}
+                                >
+                                    Цели
+                                </NavLink>
+                            </>
+                        )}
+                    </nav>
+
+                    <div className={styles.actions}>
+                        {isAuth ? (
+                            <>
+                                <NavLink
+                                    to="/profile"
+                                >
+                                    <div className={styles.userBox}>
+                                        <span className={styles.userName}>
+                                            {user?.fullName || 'Пользователь'}
+                                        </span>
+                                    </div>
+                                </NavLink>
+
+                                <button
+                                    type="button"
+                                    onClick={handleLogout}
+                                    className={styles.logoutBtn}
+                                >
+                                    Выйти
+                                </button>
+                            </>
+                        ) : (
+                            <>
+                                <NavLink to="/login" className={styles.loginBtn}>
+                                    Войти
+                                </NavLink>
+                                <NavLink to="/register" className={styles.registerBtn}>
+                                    Регистрация
+                                </NavLink>
+                            </>
+                        )}
+
+                        <button
+                            className={styles.burgerBtn}
+                            onClick={() => setBurger(!burger)}
+                            aria-label="Открыть меню"
+                            type="button"
+                        >
+                            <span
+                                className={
+                                    burger ? styles.burgerLineActive : styles.burgerLine
+                                }
+                            ></span>
+                        </button>
                     </div>
+                </div>
+            </header>
 
-                    <div className={styles.info}>
-                        <ul>
-                            <li>
-                                <NavLink
-                                    to="/"
-                                    className={({ isActive }) => (isActive ? styles.active : '')}
-                                >
-                                    Главная
-                                </NavLink>
-                            </li>
-                            <li>
-                                <NavLink
-                                    to="/companies"
-                                    className={({ isActive }) => (isActive ? styles.active : '')}
-                                >
-                                    Компании
-                                </NavLink>
-                            </li>
-                            <li>
-                                <NavLink
-                                    to="/news"
-                                    className={({ isActive }) => (isActive ? styles.active : '')}
-                                >
-                                    Новости
-                                </NavLink>
-                            </li>
-                        </ul>
+            {burger && (
+                <>
+                    <div className={styles.overlay} onClick={closeMenu}></div>
 
-                        <div>
-                            <button className={styles.adminBtn} onClick={handleAdminClick}>
-                                Админ-панель
-                            </button>
+                    <div className={styles.mobileMenu}>
+                        <div className={styles.mobileTop}>
+                            <div className={styles.mobileLogo}>
+                                <div className={styles.logoIcon}>M</div>
+                                <div className={styles.logoText}>
+                                    <h1>MyFinance</h1>
+                                    <p>Учет личных финансов</p>
+                                </div>
+                            </div>
                         </div>
 
-                        <div className={styles.burger}>
-                            <div
-                                onClick={() => setBurger(!burger)}
-                                className={styles.burgerBtn}
+                        <nav className={styles.mobileNav}>
+                            <NavLink
+                                to="/"
+                                onClick={closeMenu}
+                                className={({ isActive }) => (isActive ? styles.active : '')}
                             >
-                                <p className={burger ? styles.close : ''}></p>
-                            </div>
+                                Главная
+                            </NavLink>
 
-                            {burger && (
-                                <div className={styles.burgerContent}>
-                                    <div className={styles.mobileTop}>
-                                        <div className={styles.logoMobile}>
-                                            <div className={styles.logoImg}>
-                                                <span>B</span>
-                                            </div>
-                                            <div className={styles.logoText}>
-                                                <h1>Baalo.kg</h1>
-                                                <p>Компании и отзывы</p>
-                                            </div>
-                                        </div>
+                            {isAuth && (
+                                <>
+                                    <NavLink
+                                        to="/dashboard"
+                                        onClick={closeMenu}
+                                        className={({ isActive }) =>
+                                            isActive ? styles.active : ''
+                                        }
+                                    >
+                                        Дашборд
+                                    </NavLink>
+                                    <NavLink
+                                        to="/transactions"
+                                        onClick={closeMenu}
+                                        className={({ isActive }) =>
+                                            isActive ? styles.active : ''
+                                        }
+                                    >
+                                        Транзакции
+                                    </NavLink>
+                                    <NavLink
+                                        to="/categories"
+                                        onClick={closeMenu}
+                                        className={({ isActive }) =>
+                                            isActive ? styles.active : ''
+                                        }
+                                    >
+                                        Категории
+                                    </NavLink>
+                                    <NavLink
+                                        to="/budgets"
+                                        onClick={closeMenu}
+                                        className={({ isActive }) =>
+                                            isActive ? styles.active : ''
+                                        }
+                                    >
+                                        Бюджеты
+                                    </NavLink>
+                                    <NavLink
+                                        to="/goals"
+                                        onClick={closeMenu}
+                                        className={({ isActive }) =>
+                                            isActive ? styles.active : ''
+                                        }
+                                    >
+                                        Цели
+                                    </NavLink>
+                                    <NavLink
+                                        to="/profile"
+                                        onClick={closeMenu}
+                                        className={({ isActive }) =>
+                                            isActive ? styles.active : ''
+                                        }
+                                    >
+                                        Профиль
+                                    </NavLink>
+                                </>
+                            )}
+                        </nav>
+
+                        <div className={styles.mobileButtons}>
+                            {isAuth ? (
+                                <>
+                                    <div className={styles.mobileUserBox}>
+                                        <span className={styles.userName}>
+                                            {user?.fullName || 'Пользователь'}
+                                        </span>
                                     </div>
 
-                                    <ul>
-                                        <li>
-                                            <NavLink
-                                                onClick={() => setBurger(false)}
-                                                to="/"
-                                                className={({ isActive }) =>
-                                                    isActive ? styles.active : ''
-                                                }
-                                            >
-                                                Главная
-                                            </NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink
-                                                onClick={() => setBurger(false)}
-                                                to="/companies"
-                                                className={({ isActive }) =>
-                                                    isActive ? styles.active : ''
-                                                }
-                                            >
-                                                Компании
-                                            </NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink
-                                                onClick={() => setBurger(false)}
-                                                to="/news"
-                                                className={({ isActive }) =>
-                                                    isActive ? styles.active : ''
-                                                }
-                                            >
-                                                Новости
-                                            </NavLink>
-                                        </li>
-
-                                        <div>
-                                            <button
-                                                className={styles.adminBtn}
-                                                onClick={() => {
-                                                    handleAdminClick()
-                                                    setBurger(false)
-                                                }}
-                                            >
-                                                Админ-панель
-                                            </button>
-                                        </div>
-                                    </ul>
-
-                                    <div className={styles.mobileInfo}>
-                                        <p className={styles.tel}>
-                                            <a href="tel:+996555 575 455">+996 555 575 455</a>
-                                        </p>
-                                        <p className={styles.workTime}>
-                                            Платформа для поиска компаний, отзывов и рейтингов в
-                                            Бишкеке
-                                        </p>
-                                    </div>
-                                </div>
+                                    <button
+                                        type="button"
+                                        onClick={handleLogout}
+                                        className={styles.logoutBtn}
+                                    >
+                                        Выйти
+                                    </button>
+                                </>
+                            ) : (
+                                <>
+                                    <NavLink
+                                        to="/login"
+                                        onClick={closeMenu}
+                                        className={styles.loginBtn}
+                                    >
+                                        Войти
+                                    </NavLink>
+                                    <NavLink
+                                        to="/register"
+                                        onClick={closeMenu}
+                                        className={styles.registerBtn}
+                                    >
+                                        Регистрация
+                                    </NavLink>
+                                </>
                             )}
                         </div>
                     </div>
-                </nav>
+                </>
+            )}
 
-                {modal && <CameModal setModal={setModal} />}
-            </div>
-
-            <div className="outlet">
-                <Outlet />
-            </div>
-        </>
+            <main className={styles.main}>
+                <div className={styles.container}>
+                    <Outlet />
+                </div>
+            </main>
+        </div>
     )
 }
 

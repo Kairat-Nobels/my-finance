@@ -1,0 +1,275 @@
+.transactionsPage {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 40px;
+}
+
+.headerSection {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.headerSection h1 {
+  margin: 0 0 12px;
+  font-size: 42px;
+  line-height: 1.08;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.headerSection p {
+  margin: 0;
+  max-width: 700px;
+  color: #64748b;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.addBtn {
+  border: none;
+  border-radius: 16px;
+  padding: 14px 22px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.25s ease;
+  box-shadow: 0 12px 28px rgba(16, 185, 129, 0.2);
+}
+
+.addBtn:hover {
+  transform: translateY(-2px);
+}
+
+.filtersSection,
+.tableCard {
+  background: #ffffff;
+  border: 1px solid #dde7e1;
+  border-radius: 28px;
+  padding: 24px 22px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.04);
+}
+
+.filtersGrid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.8fr 0.9fr;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  border: 1px solid #d6e0e8;
+  border-radius: 16px;
+  padding: 14px 16px;
+  font-size: 15px;
+  color: #0f172a;
+  background: #ffffff;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: #10b981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
+}
+
+.tableTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.tableTop h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.tableTop span {
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 980px;
+}
+
+.table thead th {
+  text-align: left;
+  padding: 16px 14px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #334155;
+  border-bottom: 1px solid #e5ece7;
+  background: #f8fbf9;
+}
+
+.table tbody td {
+  padding: 18px 14px;
+  font-size: 15px;
+  color: #0f172a;
+  border-bottom: 1px solid #edf2ef;
+  vertical-align: middle;
+}
+
+.incomeBadge,
+.expenseBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.incomeBadge {
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+}
+
+.expenseBadge {
+  background: rgba(239, 68, 68, 0.12);
+  color: #dc2626;
+}
+
+.amountIncome,
+.amountExpense {
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.amountIncome {
+  color: #059669;
+}
+
+.amountExpense {
+  color: #dc2626;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.editBtn,
+.deleteBtn {
+  border: none;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.editBtn {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.deleteBtn {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.editBtn:hover,
+.deleteBtn:hover {
+  transform: translateY(-1px);
+}
+
+.emptyRow {
+  text-align: center;
+  color: #64748b !important;
+  padding: 30px 14px !important;
+}
+
+@media (max-width: 992px) {
+  .filtersGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .headerSection h1 {
+    font-size: 34px;
+  }
+
+  .tableTop h2 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .headerSection h1 {
+    font-size: 30px;
+  }
+
+  .addBtn {
+    width: 100%;
+  }
+
+  .filtersSection,
+  .tableCard {
+    padding: 20px 16px;
+    border-radius: 22px;
+  }
+}
+
+.emptyText {
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.errorText {
+  color: #dc2626;
+  font-size: 15px;
+  line-height: 1.6;
+}

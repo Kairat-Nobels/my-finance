@@ -1,0 +1,274 @@
+.categoriesPage {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 40px;
+}
+
+.headerSection {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.headerSection h1 {
+  margin: 0 0 12px;
+  font-size: 42px;
+  line-height: 1.08;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.headerSection p {
+  margin: 0;
+  max-width: 700px;
+  color: #64748b;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.addBtn {
+  border: none;
+  border-radius: 16px;
+  padding: 14px 22px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.25s ease;
+  box-shadow: 0 12px 28px rgba(16, 185, 129, 0.2);
+}
+
+.addBtn:hover {
+  transform: translateY(-2px);
+}
+
+.filtersSection {
+  background: #ffffff;
+  border: 1px solid #dde7e1;
+  border-radius: 28px;
+  padding: 24px 22px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.04);
+}
+
+.filtersGrid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  border: 1px solid #d6e0e8;
+  border-radius: 16px;
+  padding: 14px 16px;
+  font-size: 15px;
+  color: #0f172a;
+  background: #ffffff;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: #10b981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbf9 100%);
+  border: 1px solid #dde7e1;
+  border-radius: 28px;
+  padding: 24px 22px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.04);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.colorCircle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.incomeBadge,
+.expenseBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.incomeBadge {
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+}
+
+.expenseBadge {
+  background: rgba(239, 68, 68, 0.12);
+  color: #dc2626;
+}
+
+.card h3 {
+  margin: 0 0 12px;
+  font-size: 22px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.card p {
+  margin: 0;
+  min-height: 72px;
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.cardBottom {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.editBtn,
+.deleteBtn {
+  border: none;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.editBtn {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.deleteBtn {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.editBtn:hover,
+.deleteBtn:hover {
+  transform: translateY(-1px);
+}
+
+.emptyState {
+  grid-column: 1 / -1;
+  background: #ffffff;
+  border: 1px solid #dde7e1;
+  border-radius: 28px;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.emptyState h3 {
+  margin: 0 0 10px;
+  font-size: 24px;
+  color: #0f172a;
+}
+
+.emptyState p {
+  margin: 0;
+  color: #64748b;
+  font-size: 15px;
+}
+
+@media (max-width: 992px) {
+  .filtersGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .headerSection h1 {
+    font-size: 34px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .headerSection h1 {
+    font-size: 30px;
+  }
+
+  .addBtn {
+    width: 100%;
+  }
+
+  .filtersSection,
+  .card,
+  .emptyState {
+    padding: 20px 16px;
+    border-radius: 22px;
+  }
+}
+
+.emptyText {
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.errorText {
+  color: #dc2626;
+  font-size: 15px;
+  line-height: 1.6;
+}

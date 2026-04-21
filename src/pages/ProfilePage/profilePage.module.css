@@ -1,0 +1,385 @@
+.profilePage {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 40px;
+}
+
+.headerSection {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.badge,
+.blockBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.headerSection h1 {
+  margin: 0 0 12px;
+  font-size: 42px;
+  line-height: 1.08;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.headerSection p {
+  margin: 0;
+  max-width: 700px;
+  color: #64748b;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.saveBtn {
+  border: none;
+  border-radius: 16px;
+  padding: 14px 22px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.25s ease;
+  box-shadow: 0 12px 28px rgba(16, 185, 129, 0.2);
+}
+
+.saveBtn:hover {
+  transform: translateY(-2px);
+}
+
+.contentGrid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.leftColumn,
+.rightColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.profileCard,
+.statsCard,
+.formCard,
+.securityCard {
+  background: #ffffff;
+  border: 1px solid #dde7e1;
+  border-radius: 28px;
+  padding: 24px 22px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.04);
+}
+
+.avatarBlock {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: 900;
+  box-shadow: 0 12px 24px rgba(16, 185, 129, 0.2);
+}
+
+.avatarBlock h2 {
+  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.avatarBlock p {
+  margin: 0;
+  color: #64748b;
+  font-size: 15px;
+}
+
+.infoList,
+.statsList,
+.securityActions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.infoItem,
+.statItem {
+  background: #f8fbf9;
+  border: 1px solid #e5ece7;
+  border-radius: 18px;
+  padding: 16px;
+}
+
+.infoItem span,
+.statItem p {
+  display: block;
+  margin: 0 0 8px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.infoItem b,
+.statItem b {
+  color: #0f172a;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.statsCard h2,
+.formCard h2,
+.securityCard h2 {
+  margin: 0 0 20px;
+  font-size: 28px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  border: 1px solid #d6e0e8;
+  border-radius: 16px;
+  padding: 14px 16px;
+  font-size: 15px;
+  color: #0f172a;
+  background: #ffffff;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: #10b981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
+}
+
+.secondaryBtn,
+.deleteBtn {
+  border: none;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.secondaryBtn {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.deleteBtn {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.secondaryBtn:hover,
+.deleteBtn:hover {
+  transform: translateY(-1px);
+}
+
+@media (max-width: 992px) {
+  .contentGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .headerSection h1 {
+    font-size: 34px;
+  }
+
+  .statsCard h2,
+  .formCard h2,
+  .securityCard h2 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .headerSection h1 {
+    font-size: 30px;
+  }
+
+  .saveBtn {
+    width: 100%;
+  }
+
+  .profileCard,
+  .statsCard,
+  .formCard,
+  .securityCard {
+    padding: 20px 16px;
+    border-radius: 22px;
+  }
+
+  .avatarBlock {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.saveBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.passwordOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 300;
+}
+
+.passwordModal {
+  width: 100%;
+  max-width: 460px;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+}
+
+.passwordTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.passwordTop h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.passwordCloseBtn {
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.passwordForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.passwordError {
+  font-size: 13px;
+  color: #dc2626;
+  line-height: 1.4;
+}
+
+.passwordActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.passwordCancelBtn,
+.passwordSaveBtn {
+  border: none;
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.passwordCancelBtn {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.passwordSaveBtn {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+}
+
+.passwordCancelBtn:hover,
+.passwordSaveBtn:hover {
+  transform: translateY(-1px);
+}
+
+.passwordSaveBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 560px) {
+  .passwordModal {
+    max-width: 100%;
+    padding: 18px 14px;
+    border-radius: 20px;
+  }
+
+  .passwordTop h2 {
+    font-size: 20px;
+  }
+
+  .passwordActions {
+    flex-direction: column;
+  }
+
+  .passwordCancelBtn,
+  .passwordSaveBtn {
+    width: 100%;
+  }
+}
